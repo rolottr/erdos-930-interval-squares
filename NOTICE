@@ -1,0 +1,23 @@
+Erdős Problem #930 — Prescribed-r Square-Product Lower Bounds in Lean 4
+Copyright 2026 Roland Toth
+
+Original code, verification scripts, C++ search experiment, and Lean 4 proofs
+in this repository are licensed under the Apache License, Version 2.0 (see
+LICENSE).
+
+Third-party notice:
+
+`930.lean.txt` is an unmodified copy of `FormalConjectures/ErdosProblems/930.lean`
+from google-deepmind/formal-conjectures, and `Proof/Statement.lean` extracts
+the literal definition of `Erdos930.IsPower` and the proposition of
+`Erdos930.erdos_930` (as `Erdos930.Question`) from it:
+
+  https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/930.lean
+  Original file SHA-256: 509d6f8a3732545f8e0576868dcdadc6182213974f62d6bea06f919edb352bb8
+  Copyright 2025 The Formal Conjectures Authors.
+  Licensed under the Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0).
+
+Modifications in `Proof/Statement.lean`: imports Mathlib interval and finite-product
+modules directly, defines `Excludes r k` for the inner fixed-count predicate, and
+proves `unpack : Question ↔ ∀ r > 0, ∃ k, Excludes r k := Iff.rfl` without `sorry`
+declarations; other statements from `930.lean` are omitted from `Proof/Statement.lean`.

@@ -1,0 +1,142 @@
+# Metadata draft for formal-proof registries such as Palomar.
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# Prepared for human review; do not submit automatically.
+version: "v0.4"
+
+project:
+  name: "Prescribed-r Square-Product Lower Bounds for Erdős Problem #930"
+  description: >-
+    Lean 4 formalization of prescribed-count lower bounds on the length threshold k(r)
+    for Erdős Problem #930 (perfect powers as products of r disjoint intervals of
+    consecutive positive integers). For any positive integers r and d with pi(2rd) <= r
+    (and explicitly whenever 10 * 2^(4d+1) <= (4d+1) * r), there exist exactly r strictly
+    ordered disjoint intervals in [1, 2rd], each of inclusive length d or 2d, whose
+    product is a perfect square, forcing k > d for every valid threshold k in Erdős #930
+    (Erdos930.grid, Erdos930.prescribed, Erdos930.prescribedLower, Erdos930.transfer).
+    Also kernel-verifies 14 explicit square-product certificates forcing k >= 9, 10, 12,
+    13, 14 for r = 3, 4, 5..7, 8..10, 11..16 (Erdos930.smallCounts), with literal
+    statement extraction matching FormalConjectures/ErdosProblems/930.lean at commit
+    ecc6eb8fff91580c0a16ad135adae1d1323b2c35. Includes a separate uncertified C++17 search
+    (outside Lean) excluding two disjoint intervals of minimum length 5 with square product
+    up to endpoint 8,000,000. The full fixed-r Erdős Problem #930 remains open.
+  authors:
+    - "Roland Toth"
+  responsible_maintainers:
+    - "Roland Toth"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11D41", "11A41", "11B75", "68V20"]
+
+sources:
+  - title: "Erdős Problem #930"
+    type: "web discussion"
+    location: "https://www.erdosproblems.com/930"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+  - title: "Formal Conjectures: FormalConjectures/ErdosProblems/930.lean"
+    contributors:
+      - name: "The Formal Conjectures Authors"
+        role: "formal-statement-author"
+    type: "other"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/ecc6eb8fff91580c0a16ad135adae1d1323b2c35/FormalConjectures/ErdosProblems/930.lean"
+    relationship: "other"
+    license: "Apache-2.0"
+    note: >-
+      Source of the verbatim definition `Erdos930.IsPower` and proposition
+      `Erdos930.erdos_930` extracted as `Erdos930.Question` in `Proof/Statement.lean`
+      (SHA-256 509d6f8a3732545f8e0576868dcdadc6182213974f62d6bea06f919edb352bb8).
+  - title: "The product of consecutive integers is never a power"
+    contributors:
+      - name: "Paul Erdős"
+        role: "author"
+      - name: "John L. Selfridge"
+        role: "author"
+    type: "paper"
+    location: "https://doi.org/10.1215/ijm/1256050816"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+
+status:
+  scope: >-
+    Proves unconditional prescribed-r lower bounds for Erdős Problem #930: whenever
+    d > 0 and pi(2rd) <= r (or explicitly 10 * 2^(4d+1) <= (4d+1) * r), there exist
+    exactly r strictly ordered disjoint intervals in [1, 2rd] of lengths d or 2d with
+    a square product (Erdos930.grid, Erdos930.prescribed), forcing d < k for every
+    valid threshold k (Erdos930.transfer, Erdos930.prescribedLower). Also kernel-verifies
+    14 explicit certificates forcing k >= 9 (r = 3), k >= 10 (r = 4), k >= 12 (r = 5..7),
+    k >= 13 (r = 8..10), and k >= 14 (r = 11..16) (Erdos930.smallCounts), plus conditional
+    consequences (Erdos930.thresholds) taking the open conjecture as an explicit hypothesis
+    and edge-case anchors (Erdos930.zeroLength, Erdos930.oneCell). Does not settle the
+    open fixed-r conjecture Erdős Problem #930.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Codex (gpt-6.3-astra)", "Gemini"]
+      tool_setup: >-
+        Proof discovery and Lean 4 formalization by Codex (gpt-6.3-astra); independent blind
+        mathematical review and independent blind Lean statement fidelity audit; independent
+        Python certificate, literal-pin, and GF(2) grid cross-checker (check.py); mechanical
+        verification via lake build, leanchecker kernel replay across all 7 modules, and
+        out-of-band axiom audit across all 40 theorems (scripts/lean_gate.py and
+        scripts/lean/GateAudit.lean).
+  notes: >-
+    Reviewed and authorized for publication by Roland Toth (GitHub: rolottr).
+
+fidelity:
+  divergences: >-
+    Partial prescribed-r lower-bound results rather than a proof or refutation of the
+    open fixed-r conjecture. `Proof/Statement.lean` reproduces `Erdos930.IsPower` and the
+    proposition of `Erdos930.erdos_930` (as `Erdos930.Question`) verbatim from
+    `FormalConjectures/ErdosProblems/930.lean` at commit
+    ecc6eb8fff91580c0a16ad135adae1d1323b2c35, verified literally by `check.py` and linked
+    to `Excludes r k` via `Erdos930.unpack : Question ↔ ∀ r > 0, ∃ k, Excludes r k := Iff.rfl`.
+
+review:
+  status: "reviewed"
+  reviewers: ["Blind mathematical review", "Blind Lean statement audit", "Roland Toth"]
+  notes: >-
+    Independent blind mathematical review (no objection found), independent blind Lean
+    statement audit (pass, zero fatal errors or gaps), leanchecker kernel replay of all
+    7 modules, and out-of-band axiom audit across all 40 exported theorems all passed.
+
+alignment:
+  namespace: "Erdos930"
+  statements:
+    - source: "Definitional unpacking of upstream erdos_930 proposition into fixed-(r,k) Excludes predicate"
+      lean: "Erdos930.unpack"
+      module: "Proof.Statement"
+      status: "proved"
+    - source: "Any SquareFamily r d witness forces d < k whenever Excludes r k holds"
+      lean: "Erdos930.transfer"
+      module: "Proof.Transfer"
+      status: "proved"
+    - source: "Existence of r ordered disjoint intervals in [1, 2rd] of lengths d or 2d with square product when pi(2rd) <= r"
+      lean: "Erdos930.grid"
+      module: "Proof.Parity"
+      status: "proved"
+    - source: "Explicit sufficient prime-counting bound 10 * 2^(4d+1) <= (4d+1) * r -> pi(2rd) <= r"
+      lean: "Erdos930.explicitBound"
+      module: "Proof.Size"
+      status: "proved"
+    - source: "Explicit prescribed-r square-product construction under 10 * 2^(4d+1) <= (4d+1) * r"
+      lean: "Erdos930.prescribed"
+      module: "Proof.Result"
+      status: "proved"
+    - source: "Explicit prescribed-r lower bound d < k under 10 * 2^(4d+1) <= (4d+1) * r"
+      lean: "Erdos930.prescribedLower"
+      module: "Proof.Result"
+      status: "proved"
+    - source: "Fourteen explicit square-product certificates forcing k >= 9..14 for r = 3..16"
+      lean: "Erdos930.smallCounts"
+      module: "Proof.Examples"
+      status: "proved"
+    - source: "Conditional threshold consequences taking open Erdos930.Question as explicit hypothesis"
+      lean: "Erdos930.thresholds"
+      module: "Proof.Result"
+      status: "proved"

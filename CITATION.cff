@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Prescribed-r Square-Product Lower Bounds for Erdős Problem #930"
+type: software
+version: "0.1.0"
+date-released: "2026-12-20"
+license: "Apache-2.0"
+repository-code: "https://github.com/rolottr/erdos-930-interval-squares"
+authors:
+  - given-names: "Roland"
+    family-names: "Toth"
+    alias: "rolottr"
+abstract: >-
+  Lean 4 kernel-verified prescribed-r lower bounds for Erdős Problem #930: for any
+  positive integers r and d with pi(2rd) <= r (and in particular whenever
+  10 * 2^(4d+1) <= (4d+1) * r), there exist exactly r strictly ordered disjoint
+  intervals in [1, 2rd], each of inclusive length d or 2d, whose product is a
+  perfect square, forcing k > d for every valid threshold k in Erdős #930
+  (Erdos930.grid, Erdos930.prescribed, Erdos930.prescribedLower, Erdos930.transfer).
+  Includes 14 kernel-verified explicit square-product certificates forcing
+  k >= 9, 10, 12, 13, 14 for r = 3, 4, 5..7, 8..10, 11..16 (Erdos930.smallCounts),
+  exact literal alignment with FormalConjectures/ErdosProblems/930.lean at commit
+  ecc6eb8fff91580c0a16ad135adae1d1323b2c35, and a separate uncertified C++17 search
+  excluding two disjoint intervals of minimum length 5 with square product up to
+  endpoint 8,000,000. The full fixed-r Erdős Problem #930 remains open.
+keywords:
+  - Erdős problems
+  - Erdős #930
+  - Lean 4
+  - consecutive integers
+  - perfect powers
+  - number theory
