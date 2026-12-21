@@ -7,8 +7,8 @@ date-released: "2026-12-20"
 license: "Apache-2.0"
 repository-code: "https://github.com/rolottr/erdos-930-interval-squares"
 authors:
-  - given-names: "Roland"
-    family-names: "Toth"
+  - given-names: "Nicolas Fernando"
+    family-names: "Martini"
     alias: "rolottr"
 abstract: >-
   Lean 4 kernel-verified prescribed-r lower bounds for Erdős Problem #930: for any

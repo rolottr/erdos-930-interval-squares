@@ -20,9 +20,9 @@ project:
     (outside Lean) excluding two disjoint intervals of minimum length 5 with square product
     up to endpoint 8,000,000. The full fixed-r Erdős Problem #930 remains open.
   authors:
-    - "Roland Toth"
+    - "Nicolas Fernando Martini"
   responsible_maintainers:
-    - "Roland Toth"
+    - "Nicolas Fernando Martini"
   license: "Apache-2.0"
 
 classification:
@@ -86,7 +86,7 @@ automation:
         out-of-band axiom audit across all 40 theorems (scripts/lean_gate.py and
         scripts/lean/GateAudit.lean).
   notes: >-
-    Reviewed and authorized for publication by Roland Toth (GitHub: rolottr).
+    Reviewed and authorized for publication by Nicolas Fernando Martini (GitHub: rolottr).
 
 fidelity:
   divergences: >-
@@ -99,7 +99,7 @@ fidelity:
 
 review:
   status: "reviewed"
-  reviewers: ["Blind mathematical review", "Blind Lean statement audit", "Roland Toth"]
+  reviewers: ["Blind mathematical review", "Blind Lean statement audit", "Nicolas Fernando Martini"]
   notes: >-
     Independent blind mathematical review (no objection found), independent blind Lean
     statement audit (pass, zero fatal errors or gaps), leanchecker kernel replay of all

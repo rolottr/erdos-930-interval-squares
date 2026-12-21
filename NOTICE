@@ -1,5 +1,5 @@
 Erdős Problem #930 — Prescribed-r Square-Product Lower Bounds in Lean 4
-Copyright 2026 Roland Toth
+Copyright 2026 Nicolas Fernando Martini
 
 Original code, verification scripts, C++ search experiment, and Lean 4 proofs
 in this repository are licensed under the Apache License, Version 2.0 (see
